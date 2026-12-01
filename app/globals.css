@@ -15,7 +15,11 @@
   --glass-border: rgba(201, 169, 110, 0.3);
 }
 
+<<<<<<< HEAD
 :root inline {
+=======
+@theme inline {
+>>>>>>> f0e037aab7f5a5be10cea432a0959e4a7c791920
   --color-background: var(--ivory);
   --color-foreground: var(--cream-dark);
   --font-serif: 'Cormorant Garamond', Georgia, serif;

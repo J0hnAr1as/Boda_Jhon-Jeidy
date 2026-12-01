@@ -9,14 +9,22 @@ const IMAGES = {
   storyProposal: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=85&fit=crop',
   weddingDay: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=85&fit=crop',
   gallery1: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=85&fit=crop',
+<<<<<<< HEAD
   gallery2: 'https://jhonjeidy15.s3.us-east-2.amazonaws.com/WhatsApp+Image+2026-11-29+at+20.32.42.jpeg',
+=======
+  gallery2: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=85&fit=crop',
+>>>>>>> f0e037aab7f5a5be10cea432a0959e4a7c791920
   gallery3: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=85&fit=crop',
   gallery4: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=85&fit=crop',
   gallery5: 'https://images.unsplash.com/photo-1546032996-6dfacbacbf3f?w=800&q=85&fit=crop',
   gallery6: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=85&fit=crop',
 };
 
+<<<<<<< HEAD
 import React, { useState, useEffect, useRef, useCallback,startTransition } from 'react';
+=======
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+>>>>>>> f0e037aab7f5a5be10cea432a0959e4a7c791920
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin, Clock, Heart, ChevronDown, X, Menu,
@@ -52,6 +60,7 @@ interface ScheduleItem {
 // ============================================================
 // UTILS
 // ============================================================
+<<<<<<< HEAD
 
 function useCountdown(targetDate: Date) {
   // 1. Estado inicial determinístico (sin llamar a new Date() durante el render)
@@ -100,6 +109,28 @@ function useCountdown(targetDate: Date) {
 }
 
 
+=======
+function useCountdown(targetDate: Date) {
+  const calculate = () => {
+    const now = new Date().getTime();
+    const diff = targetDate.getTime() - now;
+    if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    return {
+      days:    Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours:   Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+      minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+      seconds: Math.floor((diff % (1000 * 60)) / 1000),
+    };
+  };
+  const [time, setTime] = useState(calculate);
+  useEffect(() => {
+    const timer = setInterval(() => setTime(calculate()), 1000);
+    return () => clearInterval(timer);
+  });
+  return time;
+}
+
+>>>>>>> f0e037aab7f5a5be10cea432a0959e4a7c791920
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -866,7 +897,11 @@ function Gallery() {
 function Schedule() {
   const { ref, inView } = useInView(0.1);
   const items: ScheduleItem[] = [
+<<<<<<< HEAD
     { time: '19:00 Hor', title: 'Ceremonia Religiosa',   icon: <Church size={20} /> },
+=======
+    { time: '7:00 PM', title: 'Ceremonia Religiosa',   icon: <Church size={20} /> },
+>>>>>>> f0e037aab7f5a5be10cea432a0959e4a7c791920
     { time: '8:30 PM', title: 'Recepción de Invitados', icon: <Users size={20} /> },
     { time: '9:00 PM', title: 'Cena',                   icon: '🍽️' },
     { time: '10:00 PM', title: 'Brindis',               icon: '🥂' },
@@ -1637,7 +1672,11 @@ function Footer() {
             fontSize: '0.7rem', letterSpacing: '0.15em', textTransform: 'uppercase',
             color: 'rgba(255,255,255,0.3)',
           }}>
+<<<<<<< HEAD
             Ing.Jhon Arias
+=======
+            26 · XII · MMXXVI — Cali, Colombia
+>>>>>>> f0e037aab7f5a5be10cea432a0959e4a7c791920
           </p>
         </div>
       </motion.div>
